@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "author": "Emantechcraft",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 150, "left": 0, "attrs": {} },
+
+    { "type": "wokwi-dht22", "id": "dht1", "top": 170, "left": -170, "attrs": { "temperature": "24", "humidity": "40" } },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr1", "top": 330, "left": -300, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "gas1", "top": 440, "left": -160, "attrs": {} },
+
+    { "type": "board-ssd1306", "id": "oled1", "top": 160, "left": 260, "attrs": { "i2cAddress": "0x3c" } },
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": 300, "left": 280, "attrs": {} },
+
+    { "type": "wokwi-resistor", "id": "r1", "top": 440, "left": 180, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led1", "top": 400, "left": 300, "attrs": { "color": "red" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "dht1:VCC", "esp:3V3", "red", [] ],
+    [ "dht1:GND", "esp:GND.1", "black", [] ],
+    [ "dht1:SDA", "esp:4", "green", [] ],
+
+    [ "ldr1:VCC", "esp:3V3", "red", [] ],
+    [ "ldr1:GND", "esp:GND.1", "black", [] ],
+    [ "ldr1:AO", "esp:34", "violet", [] ],
+
+    [ "gas1:VCC", "esp:3V3", "red", [] ],
+    [ "gas1:GND", "esp:GND.1", "black", [] ],
+    [ "gas1:SIG", "esp:35", "gold", [] ],
+
+    [ "oled1:VCC", "esp:3V3", "red", [] ],
+    [ "oled1:GND", "esp:GND.2", "black", [] ],
+    [ "oled1:SDA", "esp:21", "blue", [] ],
+    [ "oled1:SCL", "esp:22", "orange", [] ],
+
+    [ "imu1:VCC", "esp:3V3", "red", [] ],
+    [ "imu1:GND", "esp:GND.2", "black", [] ],
+    [ "imu1:SDA", "esp:21", "blue", [] ],
+    [ "imu1:SCL", "esp:22", "orange", [] ],
+
+    [ "esp:2", "r1:1", "green", [] ],
+    [ "r1:2", "led1:A", "green", [] ],
+    [ "led1:C", "esp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}
